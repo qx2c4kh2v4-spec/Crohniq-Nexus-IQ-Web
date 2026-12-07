@@ -1,6 +1,6 @@
 # Crohniq Nexus IQ
 
-**Das sichere KI-Wissensnetz für den Mac – alles verbunden, alles sofort, alles sicher.**
+**Das sichere KI-Wissensnetz für deinen Mac – alles verbunden, alles sofort, alles sicher.**
 
 Crohniq Nexus IQ liest Dateien, Mails, Bilder, Notizen und Termine auf deinem Mac, ordnet sie nach Themen und Personen und zeigt dir mit einer Suche, was zusammengehört.
 
