@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crohniq Nexus IQ – Alles verbunden. Alles sofort. Alles sicher. · von Crohniq</title>
+<meta name="description" content="Crohniq Nexus IQ liest Dateien, Mails, Bilder, Notizen und Termine auf deinem Mac, ordnet sie nach Themen und Personen und zeigt, was zusammengehört. Analyse lokal, Einmalkauf ab 3,99 €. Aus Solothurn.">
+<meta property="og:title" content="Crohniq Nexus IQ – Das sichere KI-Wissensnetz für den Mac">
+<meta property="og:description" content="Dateien, Mails, Bilder und Termine – verbunden zu deinem Nexus. 14 Tage Premium gratis testen.">
+<meta property="og:image" content="assets/screens/start.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #060d1d; --bg2: #0a1833;
+    --card: rgba(255,255,255,0.06); --card-strong: rgba(255,255,255,0.10);
+    --line: rgba(255,255,255,0.12);
+    --text: #eef3fb; --muted: #a9b7cf;
+    --cyan: #4cc9f0; --blue: #3d8bff; --blue2: #1c5fd1;
+    --violet: #9b7be0; --green: #1f9d6a; --gold: #d99e33; --orange: #f08a24;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 600px at 80% -10%, rgba(76,201,240,0.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(155,123,224,0.18), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 40%, #040a16);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(6,13,29,0.65); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  nav img { width: 34px; height: 34px; }
+  nav .brand { font-weight: 700; letter-spacing: .2px; }
+  nav .brand b { color: var(--cyan); }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
+  nav .links a { text-decoration: none; }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 16px; border: 0; cursor: pointer; color: var(--text); font-family: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(180deg, var(--blue), var(--blue2)); box-shadow: 0 10px 30px rgba(61,139,255,0.35); }
+  .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+  .btn.dl { background: linear-gradient(180deg, #2bb673, #1f9d6a); box-shadow: 0 10px 30px rgba(31,157,106,0.35); }
+
+  .hero { padding: 72px 24px 30px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #9fe3f7; background: rgba(76,201,240,0.12); border: 1px solid rgba(76,201,240,0.35); padding: 6px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(40px, 6vw, 62px); line-height: 1.04; margin: 18px 0; letter-spacing: -1.2px; }
+  .grad { background: linear-gradient(90deg, #7fdcff, #b9a2ff 60%, #ffb36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 560px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+  .meta { margin-top: 18px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .meta span::before { content: "✓ "; color: var(--green); font-weight: 700; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 40px 90px rgba(0,0,0,0.55); background: #0b1020; }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.6px; margin: 0 0 14px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 760px; margin: 0 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: background .2s ease, transform .2s ease; }
+  .card:hover { background: var(--card-strong); transform: translateY(-2px); }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tierbadge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+  .tb-basic { background: rgba(255,255,255,.12); color: #d7e0ef; }
+  .tb-expert { background: rgba(76,201,240,.18); color: #9fe3f7; }
+  .tb-premium { background: rgba(217,158,51,.22); color: #f3c97a; }
+
+  /* Netz-Vorschau statt echter Bildschirmfotos (keine persönlichen Daten) */
+  .mock { background: rgba(14,20,34,0.94); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 40px 90px rgba(0,0,0,0.55); overflow: hidden; }
+  .mock .bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .mock .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .mock .bar .title { margin-left: 12px; font-size: 12px; color: var(--muted); }
+  .mock .body { display: grid; grid-template-columns: 190px 1fr; min-height: 340px; }
+  .mock .side { border-right: 1px solid var(--line); padding: 12px; font-size: 13px; color: var(--muted); }
+  .mock .side div { padding: 5px 8px; border-radius: 7px; display: flex; justify-content: space-between; }
+  .mock .side div.on { background: var(--blue2); color: #fff; }
+  .mock .side small { opacity: .7; }
+  .mock .side h5 { margin: 12px 8px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #7d8aa3; }
+  .mock svg { width: 100%; height: 100%; }
+  @media (max-width: 620px) { .mock .body { grid-template-columns: 1fr; } .mock .side { display: none; } }
+
+  .compare { margin-top: 10px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+  .compare th { background: rgba(255,255,255,0.05); font-weight: 700; }
+  .compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 17%; }
+  .compare tr:last-child td { border-bottom: 0; }
+  .yes { color: #4ad18f; font-weight: 700; }
+  .no { color: #5f6c85; }
+
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .pricing { grid-template-columns: 1fr; max-width: 520px; } }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; }
+  .price.best { border-color: rgba(217,158,51,0.65); box-shadow: 0 24px 60px rgba(217,158,51,0.16); background: linear-gradient(180deg, rgba(217,158,51,0.09), var(--card)); }
+  .price h3 { margin: 0; font-size: 24px; }
+  .price .amount { font-size: 42px; font-weight: 700; margin: 10px 0 2px; }
+  .price .amount small { font-size: 16px; color: var(--muted); font-weight: 500; }
+  .price ul { padding-left: 0; list-style: none; color: var(--muted); margin: 18px 0 24px; flex: 1; }
+  .price li { margin: 8px 0; padding-left: 26px; position: relative; }
+  .price li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .price li.k::before { content: "👑"; font-size: 13px; top: 2px; }
+  .trial { margin-top: 26px; padding: 22px 26px; border-radius: 20px; border: 1px dashed rgba(76,201,240,.45); background: rgba(76,201,240,.06); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .trial p { margin: 0; color: var(--muted); flex: 1; min-width: 260px; }
+  .trial b { color: var(--text); }
+
+  .thanks { display: none; margin-bottom: 22px; padding: 26px 30px; border-radius: 20px; border: 1px solid rgba(31,157,106,.6); background: linear-gradient(135deg, rgba(31,157,106,.18), rgba(61,139,255,.08)); }
+  .thanks h3 { margin: 0 0 6px; font-size: 22px; }
+  .thanks p { margin: 6px 0; color: var(--muted); }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 28px; letter-spacing: 2px; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; display: inline-block; margin: 10px 12px 10px 0; user-select: all; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .steps .n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(180deg, var(--blue), var(--blue2)); margin-bottom: 12px; }
+  .steps h3 { margin: 0 0 6px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  .privacy { background: linear-gradient(135deg, rgba(31,157,106,0.16), rgba(61,139,255,0.10)); border: 1px solid var(--line); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+  @media (max-width: 760px) { .privacy { grid-template-columns: 1fr; } }
+  .privacy .shield { font-size: 64px; }
+  .privacy ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  details p { color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer img { width: 28px; height: 28px; }
+  .swiss { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+  .swiss b { background: #e5262d; color: #fff; border-radius: 4px; padding: 0 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <span class="brand">Crohniq <b>Nexus IQ</b></span>
+    <div class="links">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#stufen">Stufen</a>
+      <a href="#privat">Privatsphäre</a>
+      <a href="#preis">Preis</a>
+      <a href="#download">Download</a>
+      <a href="#faq">Fragen</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow">Das sichere KI-Wissensnetz · für den Mac · aus Solothurn</span>
+    <h1>Alles verbunden.<br>Alles sofort.<br><span class="grad">Alles sicher.</span></h1>
+    <p class="lead">Crohniq Nexus IQ liest Dateien, Mails, Bilder, Notizen und Termine auf deinem Mac, ordnet sie nach Themen und Personen – und zeigt dir mit einer Suche, was zusammengehört.</p>
+    <div class="cta">
+      <a class="btn dl" href="#download">⬇︎ Gratis laden – 14 Tage Premium</a>
+      <a class="btn ghost" href="#preis">Preise ab 3,99 €</a>
+    </div>
+    <div class="meta">
+      <span>Analyse auf deinem Mac</span>
+      <span>Einmalkauf, kein Abo</span>
+      <span>Kennt Schweizer Papierkram</span>
+    </div>
+  </div>
+  <div>
+    <img class="shot" src="assets/screens/start.png" alt="Startbildschirm von Crohniq Nexus IQ: Alles verbunden. Alles sofort. Alles sicher.">
+  </div>
+</header>
+
+<section id="funktionen">
+  <div class="wrap">
+    <h2>Was Nexus für dich erledigt</h2>
+    <p class="sub">Rechnungen, Policen, Verträge, Fotos und Mails liegen verstreut – und wenn du etwas brauchst, findest du es nicht. Nexus findet es, ordnet es und verbindet es.</p>
+    <div class="grid">
+      <div class="card"><div class="ic" style="background:rgba(255,255,255,.1)">💽</div><h3>Laufwerke scannen <span class="tierbadge tb-basic">Basic</span></h3><p>Dokumente auf der internen Festplatte erfassen: PDF, Word, Excel, PowerPoint, Text – auch gescannte PDFs dank Texterkennung.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(211,160,23,.2)">🔔</div><h3>Erinnerungen &amp; Kalender <span class="tierbadge tb-basic">Basic</span></h3><p>„Mein Tag“ zeigt Termine, offene Erinnerungen und ablaufende Gutscheine – über mehrere Tage, direkt aus Apple Kalender und Erinnerungen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(76,201,240,.18)">🧬</div><h3>Duplikate <span class="tierbadge tb-expert">Expert</span></h3><p>Doppelte Dateien per Prüfsumme sicher erkennen – egal wie sie heissen oder wo sie liegen – und aufräumen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(76,201,240,.18)">🧹</div><h3>Spam &amp; Newsletter <span class="tierbadge tb-expert">Expert</span></h3><p>Spam-Absender lernen, Newsletter nach Frist entfernen, ganze Domains sperren – automatisch im Hintergrund.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.22)">🕸️</div><h3>Nexus anlegen <span class="tierbadge tb-premium">Premium</span></h3><p>Eine Suche über alles als Nexus speichern – als Mind-Map, Themen-, Personen- oder Datei-Netz ansehen und weiterbauen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.22)">✨</div><h3>KI-Integration <span class="tierbadge tb-premium">Premium</span></h3><p>Apple Intelligence versteht Dokumente auf deinem Mac. Optional: mit Claude oder ChatGPT über ausgewählte Dokumente sprechen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.22)">✉️</div><h3>Mails <span class="tierbadge tb-premium">Premium</span></h3><p>Apple Mail und IMAP-Postfächer lesen, mit Personen und Themen verbinden, Regeln und Wiedervorlage.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.22)">🖼️</div><h3>Bilder &amp; Filme <span class="tierbadge tb-premium">Premium</span></h3><p>Fotos-Mediathek mit Alben, Orten und Text im Bild. Filme nach Format, auf iPhone und iPad im eigenen WLAN abspielen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(217,158,51,.22)">🌐</div><h3>Alle Laufwerke <span class="tierbadge tb-premium">Premium</span></h3><p>Externe Festplatten, Netzwerk-Laufwerke, iCloud Drive und OneDrive – alles in einem Index.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Alles, was zusammengehört, <span class="grad">bleibt zusammen.</span></h2>
+    <p class="sub">Dokumente mit gleicher Policen- oder Rechnungsnummer, dieselbe Person in Mail und PDF, das Foto zum Vertrag – Nexus verbindet es zu einem Netz, das du durchsuchen und erweitern kannst.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="title">Crohniq Nexus IQ – Themen-Netzwerk</span></div>
+      <div class="body">
+        <div class="side">
+          <h5>Bibliothek</h5>
+          <div>☀︎ Mein Tag</div><div>📅 Kalender</div><div>✉️ Mail <small>12 480</small></div><div>📄 Alle Dokumente <small>48 210</small></div><div>🖼️ Bilder <small>21 064</small></div><div>🧬 Duplikate <small>1 102</small></div>
+          <h5>Analyse</h5>
+          <div>👥 Personen-Netzwerk</div><div class="on">◎ Themen-Netzwerk</div><div>⋯ Datei-Netzwerk</div>
+        </div>
+        <svg viewBox="0 0 640 340" role="img">
+          <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4cc9f0" stop-opacity=".35"/><stop offset="1" stop-color="#4cc9f0" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="320" cy="170" r="150" fill="url(#g)"/>
+          <g stroke="#3d8bff" stroke-opacity=".45" stroke-width="1.6">
+            <line x1="320" y1="170" x2="170" y2="90"/><line x1="320" y1="170" x2="470" y2="80"/><line x1="320" y1="170" x2="520" y2="200"/>
+            <line x1="320" y1="170" x2="150" y2="240"/><line x1="320" y1="170" x2="300" y2="290"/><line x1="320" y1="170" x2="420" y2="290"/>
+            <line x1="170" y1="90" x2="150" y2="240"/><line x1="470" y1="80" x2="520" y2="200"/><line x1="300" y1="290" x2="420" y2="290"/>
+          </g>
+          <g stroke="#f08a24" stroke-opacity=".55" stroke-width="2"><line x1="170" y1="90" x2="470" y2="80"/><line x1="520" y1="200" x2="420" y2="290"/></g>
+          <g font-family="-apple-system, sans-serif" font-size="12" fill="#eef3fb" text-anchor="middle">
+            <circle cx="320" cy="170" r="34" fill="#1c5fd1"/><text x="320" y="174">Rechnungen</text>
+            <circle cx="170" cy="90" r="24" fill="#1f9d6a"/><text x="170" y="128">Versicherungen</text>
+            <circle cx="470" cy="80" r="22" fill="#9b7be0"/><text x="470" y="116">Steuern</text>
+            <circle cx="520" cy="200" r="26" fill="#d99e33"/><text x="520" y="240">Krankenkasse</text>
+            <circle cx="150" cy="240" r="20" fill="#d4537e"/><text x="150" y="276">Auto &amp; Mobilität</text>
+            <circle cx="300" cy="290" r="18" fill="#3c9db8"/><text x="300" y="324">Wohnen</text>
+            <circle cx="420" cy="290" r="18" fill="#f08a24"/><text x="420" y="324">Bank &amp; Finanzen</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stufen">
+  <div class="wrap">
+    <h2>Drei Stufen – du wählst</h2>
+    <p class="sub">Jede Stufe enthält alles aus der vorherigen. Die ersten 14 Tage hast du Premium mit allen Funktionen; danach gilt die gekaufte Stufe. Deine Daten bleiben immer erhalten.</p>
+    <div class="compare">
+      <table>
+        <tr><th></th><th>Basic</th><th>Expert</th><th>Premium 👑</th></tr>
+        <tr><td>Interne Festplatte scannen und durchsuchen</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Erinnerungen und Kalender, „Mein Tag“</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Duplikate finden</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Spam und Newsletter aufräumen</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Nexus anlegen (Mind-Map, Netze)</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+        <tr><td>KI-Integration (Apple Intelligence, Claude, ChatGPT)</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+        <tr><td>Mails lesen und verbinden</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+        <tr><td>Bilder und Fotos-Mediathek</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+        <tr><td>Filme</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+        <tr><td>Alle Laufwerke: extern, Netzwerk, iCloud Drive, OneDrive</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="privat">
+  <div class="wrap">
+    <div class="privacy">
+      <div class="shield">🔒</div>
+      <div>
+        <h2>Analyse auf deinem Mac. Kein Tracking.</h2>
+        <p class="sub" style="margin-bottom:0">Texterkennung, Themen und Apple Intelligence laufen auf deinem Mac. Ich betreibe keinen Server für deine Daten und sehe sie nie.</p>
+        <ul>
+          <li>Der iPhone/iPad-Spiegel über deine iCloud ist anfangs aus – Nexus zeigt vorher genau, was dort liegt.</li>
+          <li>Der KI-Assistent (Claude oder ChatGPT) ist freiwillig, läuft mit deinem eigenen Konto und sendet nur, was du auswählst.</li>
+          <li>Apple Mail, Notizen und Fotos werden nur gelesen.</li>
+          <li>App-Sperre mit Apple Watch, Touch ID oder Passwort.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preis">
+  <div class="wrap">
+    <h2>Preis</h2>
+    <p class="sub">Einmal kaufen, für immer nutzen. Kein Abo. Upgrade jederzeit möglich.</p>
+
+    <div id="danke" class="thanks" role="status">
+      <h3>Danke für deinen Kauf! 🎉</h3>
+      <div id="code-box" style="display:none">
+        <p>Dein Lizenzcode für <b id="code-tier"></b>:</p>
+        <span class="code" id="code"></span>
+        <button class="btn ghost" id="copy" type="button">Kopieren</button>
+      </div>
+      <p id="code-wait">Die Zahlungsbestätigung kommt von Paddle per E-Mail. Deinen Lizenzcode senden wir innert 24 Stunden an dieselbe Adresse.</p>
+      <p>So geht’s weiter: <a href="#download">App laden</a>, öffnen und den Code auf der Startseite (oder im Menü „Crohniq Nexus IQ › Lizenz …“) eingeben.</p>
+    </div>
+
+    <div class="pricing">
+      <div class="price">
+        <h3>Basic</h3>
+        <div class="amount">3,99 € <small>einmalig</small></div>
+        <ul>
+          <li>Interne Festplatte scannen</li>
+          <li>Erinnerungen</li>
+          <li>Kalender und „Mein Tag“</li>
+          <li>Suche und Themen</li>
+        </ul>
+        <a class="btn ghost" href="#preis" data-tier="basic" data-paddle-price="pri_01m983vdy63r1jxpm1bx98p200">Basic kaufen</a>
+      </div>
+      <div class="price">
+        <h3>Expert</h3>
+        <div class="amount">9,99 € <small>einmalig</small></div>
+        <ul>
+          <li>Alles aus Basic</li>
+          <li>Scannen der Laufwerke (intern)</li>
+          <li>Duplikate finden</li>
+          <li>Spam und Newsletter aufräumen</li>
+          <li>Ohne Mail-Ansicht</li>
+        </ul>
+        <a class="btn ghost" href="#preis" data-tier="expert" data-paddle-price="pri_01m983s4n30qq0fjrn77ks0f0w">Expert kaufen</a>
+      </div>
+      <div class="price best">
+        <h3>Premium 👑 <small style="font-size:13px;color:#f3c97a">Empfohlen</small></h3>
+        <div class="amount">29,99 € <small>einmalig</small></div>
+        <ul>
+          <li>Alles aus Expert</li>
+          <li class="k">Nexus anlegen</li>
+          <li class="k">KI-Integration</li>
+          <li class="k">Mails</li>
+          <li class="k">Bilder</li>
+          <li class="k">Filme</li>
+          <li class="k">Alle Laufwerke</li>
+        </ul>
+        <a class="btn primary" href="#preis" data-tier="premium" data-paddle-price="pri_01m983tgk7j10e5bz2wxqfff2b">Premium kaufen</a>
+      </div>
+    </div>
+
+    <div class="trial">
+      <span style="font-size:34px">⏳</span>
+      <p><b>Erst testen?</b> Lade die App gratis und starte auf der Startseite den 14-Tage-Test mit allen Premium-Funktionen. Danach schaltest du mit deinem Lizenzcode die gekaufte Stufe frei – ohne Kauf zeigt die App nur noch die Startseite. Deine Daten bleiben erhalten.</p>
+      <a class="btn dl" href="#download">Gratis laden</a>
+    </div>
+    <p class="sub" style="font-size:15px;margin-top:22px">Bestellung und Zahlung über Paddle.com (Merchant of Record). Es gelten die <a href="https://crohniq.ch/agb.php">AGB</a> – mit <a href="https://crohniq.ch/agb.php#rueckerstattung">14 Tagen Geld-zurück-Garantie</a>.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Signiert und von Apple notarisiert. DMG öffnen, „Crohniq Nexus IQ“ in „Programme“ ziehen, starten.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Laden</h3><p>Die aktuelle Version für den Mac – Voraussetzung macOS 27 oder neuer.</p><p style="margin-top:14px"><a class="btn dl" id="dl" href="https://github.com/qx2c4kh2v4-spec/Crohniq-Nexus-IQ-Web/releases/latest/download/Crohniq-Nexus-IQ.dmg">⬇︎ Crohniq-Nexus-IQ.dmg</a></p></li>
+      <li><span class="n">2</span><h3>Testen</h3><p>Beim ersten Start „14 Tage Premium gratis testen“ wählen. Alle Funktionen sind frei.</p></li>
+      <li><span class="n">3</span><h3>Freischalten</h3><p>Stufe kaufen, den Code aus der E-Mail auf der Startseite oder unter „Lizenz …“ eingeben – fertig.</p></li>
+    </ol>
+    <p class="sub" style="font-size:15px;margin-top:22px">Alle Versionen: <a href="https://github.com/qx2c4kh2v4-spec/Crohniq-Nexus-IQ-Web/releases">GitHub Releases</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Fragen</h2>
+    <details><summary>Welche Systemversion brauche ich?</summary><p>macOS 27 oder neuer, Apple Silicon empfohlen. Apple Intelligence (für die KI-Auswertung auf dem Mac) braucht einen Mac mit Apple Silicon.</p></details>
+    <details><summary>Wie funktioniert der Test?</summary><p>Beim ersten Start wählst du „14 Tage Premium gratis testen“. Alle Funktionen sind frei. Nach 14 Tagen gilt die gekaufte Stufe; ohne Kauf zeigt die App nur noch die Startseite mit der Code-Eingabe. Nichts wird gelöscht.</p></details>
+    <details><summary>Was passiert nach dem Test mit Basic oder Expert?</summary><p>Funktionen höherer Stufen werden gesperrt, deine Daten bleiben. Externe Laufwerke, Mails oder Fotos werden nicht mehr neu eingelesen, aber auch nicht aus dem Index entfernt. Nach einem Upgrade geht es nahtlos weiter.</p></details>
+    <details><summary>Kann ich später upgraden?</summary><p>Ja. Kaufe die höhere Stufe und gib den neuen Code ein – er ersetzt den bisherigen.</p></details>
+    <details><summary>Wie kaufe ich?</summary><p>Oben Basic (3,99 €), Expert (9,99 €) oder Premium (29,99 €) wählen – einmalig, kein Abo. Bezahlt wird sicher über Paddle. Den Lizenzcode siehst du gleich nach dem Kauf hier auf der Seite und bekommst ihn per E-Mail.</p></details>
+    <details><summary>Code verloren?</summary><p>Schreib an <a href="mailto:support@crohniq.ch">support@crohniq.ch</a> mit der E-Mail-Adresse des Kaufs oder der Bestellnummer von Paddle.</p></details>
+    <details><summary>Werden meine Dokumente in eine Cloud geladen?</summary><p>Nicht von mir. Nur wenn du den iPhone/iPad-Spiegel einschaltest, legt Nexus Auszüge in deiner eigenen iCloud ab.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <span>© 2026 Crohniq · Crohniq Nexus IQ · <a href="https://crohniq.ch/agb.php">AGB</a> · <a href="https://crohniq.ch/datenschutz.php">Datenschutz</a></span>
+    <span class="swiss" style="margin-left:auto"><b>+</b> Gemacht in Solothurn für den Mac</span>
+  </div>
+</footer>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function () {
+  // Lizenz-Server (Cloudflare Worker, siehe Tools/license-server). Leer = Code nur per E-Mail.
+  var LICENSE_API = '';
+  var page = location.origin + location.pathname;
+  var params = new URLSearchParams(location.search);
+
+  function showThanks(txn) {
+    document.getElementById('danke').style.display = 'block';
+    document.getElementById('preis').scrollIntoView();
+    if (!LICENSE_API || !txn) return;
+    var tries = 0;
+    (function poll() {
+      fetch(LICENSE_API + '/code?txn=' + encodeURIComponent(txn)).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.code) {
+          document.getElementById('code').textContent = d.code;
+          document.getElementById('code-tier').textContent = 'Crohniq Nexus IQ ' + d.tier;
+          document.getElementById('code-box').style.display = 'block';
+          document.getElementById('code-wait').textContent = 'Wir haben dir den Code zusätzlich per E-Mail geschickt.';
+        } else if (++tries < 20) { setTimeout(poll, 3000); }
+      }).catch(function () { if (++tries < 20) setTimeout(poll, 3000); });
+    })();
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById('code').textContent);
+    this.textContent = 'Kopiert ✓';
+  });
+  if (params.get('kauf') === 'danke') showThanks(params.get('txn'));
+
+  if (!window.Paddle) { return; }
+  Paddle.Initialize({
+    token: 'live_196cfe7338d6961c006cc455cf8',
+    eventCallback: function (e) {
+      if (e.name === 'checkout.completed') {
+        var txn = e.data && e.data.transaction_id;
+        setTimeout(function () { Paddle.Checkout.close(); }, 1500);
+        history.replaceState(null, '', page + '?kauf=danke' + (txn ? '&txn=' + txn : '') + '#preis');
+        showThanks(txn);
+      }
+    }
+  });
+  function open(priceId) {
+    Paddle.Checkout.open({
+      items: [{ priceId: priceId, quantity: 1 }],
+      settings: { displayMode: 'overlay', theme: 'dark', locale: 'de' }
+    });
+  }
+  document.querySelectorAll('[data-paddle-price]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); open(b.getAttribute('data-paddle-price')); });
+  });
+  // Aus der App: „… kaufen“ öffnet die Seite mit ?stufe=basic|expert|premium – Kasse gleich öffnen.
+  var tier = params.get('stufe');
+  var btn = tier && document.querySelector('[data-tier="' + tier + '"]');
+  if (btn) { document.getElementById('preis').scrollIntoView(); open(btn.getAttribute('data-paddle-price')); }
+})();
+</script>
+</body>
+</html>
